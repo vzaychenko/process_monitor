@@ -1,0 +1,66 @@
+#include <windows.h>
+
+#include "../src/Resource.h"
+
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+
+STRINGTABLE
+BEGIN
+    IDS_APP_TITLE,        L"Process Monitor"
+    IDS_BTN_END,          L"End process"
+    IDS_MENU_END,         L"End process"
+    IDS_MENU_REFRESH,     L"Refresh now"
+    IDS_MSG_SELECT_FIRST, L"Please select a process in the table."
+    IDS_MSG_CONFIRM_KILL, L"Are you sure you want to terminate the selected process?"
+    IDS_MSG_KILL_OK,      L"Process termination request was sent."
+    IDS_MSG_KILL_FAIL,    L"Failed to terminate the process."
+    IDS_MSG_ENUM_ERROR,   L"Failed to enumerate processes."
+END
+
+IDR_CONTEXTMENU MENU
+BEGIN
+    POPUP ""
+    BEGIN
+        MENUITEM L"&End process",    IDM_END_PROCESS
+        MENUITEM L"&Refresh now",    IDM_REFRESH_NOW
+    END
+END
+
+LANGUAGE LANG_NEUTRAL, SUBLANG_NEUTRAL
+1 VERSIONINFO
+    FILEVERSION     1,0,0,0
+    PRODUCTVERSION  1,0,0,0
+    FILEOS          VOS_NT_WINDOWS32
+    FILETYPE        VFT_APP
+    FILESUBTYPE     VFT2_UNKNOWN
+    FILEFLAGSMASK   0
+    FILEFLAGS       0
+{
+    BLOCK "StringFileInfo"
+    {
+        BLOCK "040904E4"
+        {
+            VALUE "Comments", "Simple Process Monitor."
+            VALUE "CompanyName", ""
+            VALUE "FileDescription", "Simple Process Monitor"
+            VALUE "FileVersion", "1.0.0.0"
+            VALUE "InternalName", "Process Monitor"
+            VALUE "LegalCopyright", "(C) 2025 by Valentyn Zaichenko aka Garthower."
+            VALUE "LegalTrademarks", ""
+            VALUE "OriginalFilename", "ProcessMonitor.exe"
+            VALUE "PrivateBuild", ""
+            VALUE "ProductName", "Simple Process Monitor"
+            VALUE "ProductVersion", "1.0.0.0"
+            VALUE "SpecialBuild", ""
+        }
+    }
+    BLOCK "VarFileInfo"
+    {
+        VALUE "Translation", 0x0409, 0x04E4
+    }
+}
+
+2 RT_MANIFEST "app_manifest.xml"
+
+LANGUAGE LANG_NEUTRAL, SUBLANG_NEUTRAL
+IDI_MAIN_ICON ICON "process_manager.ico"
